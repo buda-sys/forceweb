@@ -13,6 +13,9 @@ struct Args {
     #[arg(short = 'u', long)]
     url: String,
 
+    #[arg(short = 'k', long, default_value = "false")]
+    insecure: bool,
+
     #[arg(short = 'U', long)]
     usuario: String,
 
@@ -69,7 +72,7 @@ fn main() {
     };
 
     let reader = BufReader::new(file);
-    let client = Client::new();
+    let client = Client::builder().danger_accept_invalid_certs(args.insecure).build().unwrap();
 
     let total = fs::read_to_string(&args.wordlist)
         .unwrap_or_default()
@@ -77,7 +80,7 @@ fn main() {
         .count() as u64;
 
     let pb = ProgressBar::new(total);
-    pb.set_style(
+        pb.set_style(
         ProgressStyle::with_template(
             "[{elapsed_precise}] [{bar:45.cyan/blue}] {pos}/{len} | {msg}"
         )
