@@ -47,6 +47,7 @@ Binary will be at `target/release/forceweb`.
 | `-f` | `--fail` | required | Text present in the response when login **fails** |
 | `-p` | `--param_user` | `username` | HTML field name for the username |
 | `-P` | `--param_pass` | `password` | HTML field name for the password |
+| `-k` | `--insecure` | `false` | Accept invalid TLS certificates (self-signed, expired, etc.) |
 
 ### Example
 ```bash
@@ -57,6 +58,12 @@ Binary will be at `target/release/forceweb`.
   -f "Invalid username or password" \
   -p username \
   -P password
+```
+
+### HTTPS with self-signed certificate
+Add `-k` to skip TLS certificate validation (same idea as `curl -k`):
+```bash
+./forceweb -u https://target.local/login -U admin -w rockyou.txt -f "Invalid" -k
 ```
 
 ### Successful output
